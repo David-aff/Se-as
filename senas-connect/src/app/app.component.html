@@ -1,0 +1,213 @@
+
+<div class="app-container">
+  <header class="main-header">
+    <div class="brand">
+      <div class="brand-icon">
+        <span>SC</span>
+      </div>
+      <div>
+        <h1>SeñasConnect</h1>
+        <p>Comunicación sin barreras</p>
+      </div>
+    </div>
+
+    <span class="header-status">
+      <span class="status-dot"></span>
+      LSEC
+    </span>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <span class="hero-tag">LENGUA DE SEÑAS ECUATORIANA</span>
+      <h2>Conectando personas a través de las señas</h2>
+      <p>
+        Una herramienta inteligente para facilitar la comunicación
+        mediante el reconocimiento visual de las manos.
+      </p>
+    </section>
+
+    <section class="translator-section">
+      <div class="section-heading">
+        <div>
+          <span class="section-tag">TRADUCTOR INTELIGENTE</span>
+          <h2>Reconocimiento de señas</h2>
+        </div>
+        <span class="live-badge">
+          <span class="status-dot"></span>
+          En vivo
+        </span>
+      </div>
+
+      <div class="translator-grid">
+        <div class="camera-card">
+          <div class="card-heading">
+            <div>
+              <h3>Captura de cámara</h3>
+              <p>Coloca tus manos frente a la cámara</p>
+            </div>
+            <span class="camera-icon">◎</span>
+          </div>
+
+          <div class="camera-view">
+            <video
+              #videoElement
+              autoplay
+              playsinline
+              muted
+              [class.visible]="camaraActiva">
+            </video>
+
+            <canvas
+              #canvasElement
+              class="landmark-canvas"
+              [class.visible]="camaraActiva">
+            </canvas>
+
+            <div class="camera-placeholder" [hidden]="camaraActiva">
+              <div class="camera-placeholder-icon">📷</div>
+              <h3>Cámara desactivada</h3>
+              <p>Activa la cámara para comenzar</p>
+            </div>
+
+            <div class="camera-corners">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="camera-label" [hidden]="!camaraActiva">
+              <span class="status-dot"></span>
+              Reconociendo manos
+            </div>
+          </div>
+
+          <div class="camera-controls">
+            <button
+              type="button"
+              class="primary-button"
+              (click)="iniciarCamara()"
+              [disabled]="camaraActiva">
+              Activar cámara
+            </button>
+
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="detenerCamara()"
+              [disabled]="!camaraActiva">
+              Detener cámara
+            </button>
+          </div>
+
+          <p class="camera-message">{{ mensaje }}</p>
+        </div>
+
+        <div class="translation-card">
+          <div class="card-heading">
+            <div>
+              <h3>Resultado del reconocimiento</h3>
+              <p>Interpretación visual</p>
+            </div>
+            <span class="translation-icon">✦</span>
+          </div>
+
+          <div class="translation-result">
+            <span class="result-label">RESULTADO</span>
+            <h2>{{ traduccion }}</h2>
+            <p>
+              Aquí aparecerá el resultado cuando incorporemos
+              el reconocimiento de señas LSEC.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="clear-button"
+            (click)="limpiarTraduccion()">
+            Limpiar resultado
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="training-section">
+      <div class="training-header">
+        <span class="training-tag">ENTRENAMIENTO LSEC</span>
+        <h2>Enseñemos nuevas señas a SeñasConnect</h2>
+        <p>
+          Captura ejemplos de posiciones de las manos para construir
+          nuestro conjunto de entrenamiento.
+        </p>
+      </div>
+
+      <div class="training-panel">
+        <label for="etiquetaSena">Nombre de la seña</label>
+
+        <input
+          #etiquetaInput
+          id="etiquetaSena"
+          type="text"
+          placeholder="Ejemplo: HOLA"
+          autocomplete="off">
+
+        <button
+          type="button"
+          class="capture-button"
+          (click)="capturarMuestra(etiquetaInput.value)">
+          Guardar muestra actual
+        </button>
+
+        <div class="samples-counter">
+          <span>Muestras guardadas</span>
+          <strong>{{ muestras.length }}</strong>
+        </div>
+
+        <p class="training-message">{{ mensaje }}</p>
+
+        <div class="training-actions">
+          <button
+            type="button"
+            (click)="exportarMuestras()"
+            [disabled]="muestras.length === 0">
+            Exportar JSON
+          </button>
+
+          <button
+            type="button"
+            (click)="limpiarMuestras()"
+            [disabled]="muestras.length === 0">
+            Limpiar muestras
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <div class="feature-card">
+        <div class="feature-icon">◎</div>
+        <h3>Captura visual</h3>
+        <p>Detección de manos mediante la cámara en tiempo real.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <h3>Inteligencia artificial</h3>
+        <p>Análisis de puntos y movimientos para reconocer señas.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">♡</div>
+        <h3>Comunicación</h3>
+        <p>Una experiencia diseñada para facilitar la inclusión.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <h3>SeñasConnect</h3>
+    <p>Comunicación sin barreras</p>
+    <span>Señas Connect © 2026</span>
+  </footer>
+</div>
