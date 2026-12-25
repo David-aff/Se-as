@@ -1,79 +1,142 @@
+
 <div class="login-page">
 
-  <div class="login-decoration decoration-one"></div>
-  <div class="login-decoration decoration-two"></div>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
 
-  <main class="login-container">
+  <main class="login-layout">
 
-    <div class="brand">
-      <div class="brand-logo">GV</div>
-      <h1>Gesto<span>Voz</span></h1>
-      <p>Tus manos tienen voz.</p>
-    </div>
+    <!-- PANEL IZQUIERDO -->
+    <section class="presentation-panel">
 
-    <section class="login-card">
-
-      <div class="card-heading">
-        <span class="welcome-label">BIENVENIDO DE NUEVO</span>
-        <h2>Inicia sesión</h2>
-        <p>Conecta con una nueva forma de comunicarte.</p>
+      <div class="brand">
+        <div class="brand-logo">GV</div>
+        <span>GestoVoz</span>
       </div>
 
-      <form (ngSubmit)="iniciarSesion()">
+      <div class="presentation-content">
+        <span class="eyebrow">
+          <span class="status-dot"></span>
+          COMUNICACIÓN SIN BARRERAS
+        </span>
 
-        <div class="form-group">
-          <label for="correo">Correo electrónico</label>
-          <input
-            id="correo"
-            type="email"
-            name="correo"
-            [(ngModel)]="correo"
-            placeholder="ejemplo@correo.com"
-            required
-          />
-        </div>
+        <h1>
+          Tus manos<br>
+          tienen <span>voz.</span>
+        </h1>
 
-        <div class="form-group">
-          <label for="contrasena">Contraseña</label>
+        <p>
+          Una nueva forma de conectar personas.
+          Transformamos las señas en oportunidades
+          para comunicarnos mejor.
+        </p>
 
-          <div class="password-container">
-            <input
-              id="contrasena"
-              [type]="mostrarContrasena ? 'text' : 'password'"
-              name="contrasena"
-              [(ngModel)]="contrasena"
-              placeholder="Ingresa tu contraseña"
-              required
-            />
-
-            <button
-              type="button"
-              class="show-password"
-              (click)="mostrarContrasena = !mostrarContrasena"
-            >
-              {{ mostrarContrasena ? 'Ocultar' : 'Mostrar' }}
-            </button>
+        <div class="hand-illustration">
+          <div class="illustration-circle">
+            <span>✋</span>
           </div>
+          <div class="illustration-line"></div>
+          <span class="floating-dot dot-one"></span>
+          <span class="floating-dot dot-two"></span>
+          <span class="floating-dot dot-three"></span>
         </div>
 
-        <button type="submit" class="login-button">
-          Iniciar sesión <span>→</span>
-        </button>
-
-      </form>
-
-      <div class="register-section">
-        <span>¿Todavía no tienes una cuenta?</span>
-        <button type="button" (click)="crearCuenta()">
-          Crear cuenta
-        </button>
+        <div class="presentation-footer">
+          <span>INCLUSIÓN</span>
+          <span>·</span>
+          <span>TECNOLOGÍA</span>
+          <span>·</span>
+          <span>CONEXIÓN</span>
+        </div>
       </div>
 
     </section>
 
-    <footer class="login-footer">
-      ✦ Tecnología para conectar personas ✦
-    </footer>
+    <!-- PANEL DERECHO -->
+    <section class="form-panel">
+
+      <div class="mobile-brand">
+        <div class="brand-logo">GV</div>
+        <span>GestoVoz</span>
+      </div>
+
+      <div class="login-card">
+
+        <div class="card-heading">
+          <span class="welcome-label">BIENVENIDO DE NUEVO</span>
+
+          <h2>Inicia sesión</h2>
+
+          <p>
+            Ingresa a tu cuenta y comienza a comunicarte
+            de una manera diferente.
+          </p>
+        </div>
+
+        <form (ngSubmit)="iniciarSesion()">
+
+          <div class="form-group">
+            <label for="correo">Correo electrónico</label>
+
+            <div class="input-container">
+              <span class="input-icon">✉</span>
+
+              <input
+                id="correo"
+                type="email"
+                name="correo"
+                [(ngModel)]="correo"
+                placeholder="ejemplo@correo.com"
+                required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contrasena">Contraseña</label>
+
+            <div class="input-container password-container">
+              <span class="input-icon">⌑</span>
+
+              <input
+                id="contrasena"
+                [type]="mostrarContrasena ? 'text' : 'password'"
+                name="contrasena"
+                [(ngModel)]="contrasena"
+                placeholder="Ingresa tu contraseña"
+                required>
+
+              <button
+                type="button"
+                class="show-password"
+                (click)="mostrarContrasena = !mostrarContrasena">
+                {{ mostrarContrasena ? 'Ocultar' : 'Mostrar' }}
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="login-button">
+            <span>Iniciar sesión</span>
+            <span class="button-arrow">→</span>
+          </button>
+
+        </form>
+
+        <div class="register-section">
+          <span>¿Todavía no tienes una cuenta?</span>
+
+          <button type="button" (click)="crearCuenta()">
+            Crear cuenta <span>↗</span>
+          </button>
+        </div>
+
+      </div>
+
+      <footer class="login-footer">
+        <span>✦</span>
+        Tecnología para conectar personas
+      </footer>
+
+    </section>
 
   </main>
 </div>

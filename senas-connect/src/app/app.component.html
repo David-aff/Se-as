@@ -1,13 +1,17 @@
 
 <div class="app-container">
 
-  <!-- LOGIN GESTOVOZ -->
   <app-login
-    *ngIf="pantallaBienvenida"
-    (acceso)="entrarTraductor()">
+    *ngIf="pantallaBienvenida && !mostrarRegistro"
+    (acceso)="entrarTraductor()"
+    (abrirRegistroEvento)="abrirRegistro()">
   </app-login>
 
-  <!-- APLICACIÓN PRINCIPAL -->
+  <app-registro
+    *ngIf="pantallaBienvenida && mostrarRegistro"
+    (regresar)="volverLogin()">
+  </app-registro>
+
   <ng-container *ngIf="!pantallaBienvenida">
 
     <header class="main-header">
@@ -25,11 +29,21 @@
         <span class="status-dot"></span>
         LSEC
       </span>
+
+      <div class="user-session">
+        <span>Hola, {{ usuarioNombre }}</span>
+
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="cerrarSesion()">
+          Cerrar sesión
+        </button>
+      </div>
     </header>
 
     <main>
 
-      <!-- INICIO -->
       <section class="hero-section" id="inicio">
         <span class="hero-tag">LENGUA DE SEÑAS ECUATORIANA</span>
 
@@ -41,7 +55,6 @@
         </p>
       </section>
 
-      <!-- TRADUCTOR -->
       <section class="translator-section" id="traductor">
 
         <div class="section-heading">
@@ -58,7 +71,6 @@
 
         <div class="translator-grid">
 
-          <!-- CÁMARA -->
           <div class="camera-card">
 
             <div class="card-heading">
@@ -130,7 +142,6 @@
 
           </div>
 
-          <!-- RESULTADO -->
           <div class="translation-card">
 
             <div class="card-heading">
@@ -165,7 +176,6 @@
         </div>
       </section>
 
-      <!-- ENTRENAMIENTO -->
       <section class="training-section" id="entrenamiento">
 
         <div class="training-header">
@@ -225,7 +235,6 @@
         </div>
       </section>
 
-      <!-- FUNCIONES -->
       <section class="features-section" id="funciones">
 
         <div class="feature-card">
@@ -256,32 +265,30 @@
 
     </main>
 
-    <!-- PIE DE PÁGINA -->
     <footer class="main-footer">
       <h3>GestoVoz</h3>
       <p>Tus manos tienen voz</p>
       <span>GestoVoz © 2026</span>
     </footer>
 
-    <!-- NAVEGACIÓN INFERIOR -->
-    <nav class="bottom-navigation">
+    <nav class="bottom-navigation" aria-label="Navegación principal">
 
-      <a href="#inicio">
+      <a href="#inicio" aria-label="Ir al inicio">
         <span>⌂</span>
         <small>Inicio</small>
       </a>
 
-      <a href="#traductor">
+      <a href="#traductor" aria-label="Ir al traductor">
         <span>◎</span>
         <small>Traductor</small>
       </a>
 
-      <a href="#entrenamiento">
+      <a href="#entrenamiento" aria-label="Ir al entrenamiento">
         <span>✦</span>
         <small>Entrenar</small>
       </a>
 
-      <a href="#funciones">
+      <a href="#funciones" aria-label="Ver funciones">
         <span>♡</span>
         <small>Funciones</small>
       </a>

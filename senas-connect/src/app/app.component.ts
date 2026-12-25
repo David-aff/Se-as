@@ -1,6 +1,12 @@
 
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, ViewChild, OnDestroy } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  ViewChild,
+  OnDestroy,
+  OnInit
+} from '@angular/core';
 
 import {
   HandLandmarker,
@@ -8,6 +14,7 @@ import {
 } from '@mediapipe/tasks-vision';
 
 import { LoginComponent } from './login/login.component';
+import { RegistroComponent } from './registro/registro.component';
 
 interface PuntoMano {
   x: number;
@@ -25,16 +32,20 @@ interface MuestraSena {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, LoginComponent],
+  imports: [CommonModule, LoginComponent, RegistroComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent implements OnDestroy {
+export class AppComponent implements OnDestroy, OnInit {
 
   @ViewChild('videoElement') videoElement!: ElementRef<HTMLVideoElement>;
   @ViewChild('canvasElement') canvasElement!: ElementRef<HTMLCanvasElement>;
 
   pantallaBienvenida = true;
+  mostrarRegistro = false;
+
+  usuarioNombre = '';
+
   camaraActiva = false;
   grabandoMuestra = false;
 
@@ -50,8 +61,48 @@ export class AppComponent implements OnDestroy {
 
   private procesando = false;
 
+  ngOnInit(): void {
+    this.cargarUsuario();
+  }
+
+  private cargarUsuario(): void {
+    const usuarioGuardado = sessionStorage.getItem('usuario');
+
+    if (usuarioGuardado) {
+      try {
+        const usuario = JSON.parse(usuarioGuardado);
+        this.usuarioNombre = usuario.nombre || 'Usuario';
+      } catch {
+        this.usuarioNombre = 'Usuario';
+      }
+    }
+  }
+
+  // NAVEGACIÓN ENTRE LOGIN Y REGISTRO
+
   entrarTraductor(): void {
+    this.cargarUsuario();
     this.pantallaBienvenida = false;
+    this.mostrarRegistro = false;
+  }
+
+  abrirRegistro(): void {
+    this.mostrarRegistro = true;
+  }
+
+  volverLogin(): void {
+    this.mostrarRegistro = false;
+  }
+
+  cerrarSesion(): void {
+    this.detenerCamara();
+
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('usuario');
+
+    this.usuarioNombre = '';
+    this.pantallaBienvenida = true;
+    this.mostrarRegistro = false;
   }
 
   private conexiones = [

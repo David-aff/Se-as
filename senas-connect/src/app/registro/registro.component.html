@@ -1,0 +1,89 @@
+
+<div class="register-page">
+
+  <div class="register-decoration decoration-one"></div>
+  <div class="register-decoration decoration-two"></div>
+
+  <main class="register-container">
+
+    <div class="brand">
+      <div class="brand-logo">GV</div>
+      <h1>Gesto<span>Voz</span></h1>
+      <p>Tus manos tienen voz.</p>
+    </div>
+
+    <section class="register-card">
+
+      <div class="card-heading">
+        <span class="welcome-label">ÚNETE A GESTOVOZ</span>
+        <h2>Crea tu cuenta</h2>
+        <p>Comienza una nueva forma de comunicarte.</p>
+      </div>
+
+      <form (ngSubmit)="crearCuenta()">
+
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input
+            id="nombre"
+            type="text"
+            name="nombre"
+            [(ngModel)]="nombre"
+            placeholder="Ingresa tu nombre"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="correoRegistro">Correo electrónico</label>
+          <input
+            id="correoRegistro"
+            type="email"
+            name="correo"
+            [(ngModel)]="correo"
+            placeholder="ejemplo@correo.com"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="passwordRegistro">Contraseña</label>
+          <input
+            id="passwordRegistro"
+            type="password"
+            name="contrasena"
+            [(ngModel)]="contrasena"
+            placeholder="Crea una contraseña"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmar">Confirmar contraseña</label>
+          <input
+            id="confirmar"
+            type="password"
+            name="confirmarContrasena"
+            [(ngModel)]="confirmarContrasena"
+            placeholder="Repite tu contraseña"
+            required>
+        </div>
+
+        <button type="submit" class="register-button">
+          Crear mi cuenta <span>→</span>
+        </button>
+
+      </form>
+
+      <div class="login-section">
+        <span>¿Ya tienes una cuenta?</span>
+        <button type="button" (click)="volverLogin()">
+          Iniciar sesión
+        </button>
+      </div>
+
+    </section>
+
+    <footer class="register-footer">
+      ✦ Tecnología para conectar personas ✦
+    </footer>
+
+  </main>
+</div>

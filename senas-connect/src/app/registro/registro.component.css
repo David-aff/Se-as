@@ -1,0 +1,203 @@
+
+.register-page {
+  min-height: 100vh;
+  background: #102C2B;
+  color: #F7F5EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.register-container {
+  width: 100%;
+  max-width: 460px;
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.brand-logo {
+  width: 55px;
+  height: 55px;
+  background: #D7F36A;
+  color: #123C3A;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: 900;
+  margin: auto;
+}
+
+.brand h1 {
+  font-size: 32px;
+  margin: 12px 0 3px;
+  font-weight: 800;
+}
+
+.brand h1 span {
+  color: #D7F36A;
+}
+
+.brand p {
+  color: #B6C9C2;
+  margin: 0;
+  font-size: 14px;
+}
+
+.register-card {
+  background: #194542;
+  padding: 32px;
+  border: 1px solid rgba(215, 243, 106, 0.13);
+  border-radius: 25px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.card-heading {
+  margin-bottom: 25px;
+}
+
+.welcome-label {
+  color: #D7F36A;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.card-heading h2 {
+  font-size: 27px;
+  margin: 9px 0;
+  color: #F7F5EE;
+}
+
+.card-heading p {
+  color: #B6C9C2;
+  font-size: 13px;
+  margin: 0;
+}
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #F7F5EE;
+}
+
+.form-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  border-radius: 11px;
+  border: 1px solid rgba(182, 201, 194, 0.25);
+  background: #123C3A;
+  color: #F7F5EE;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #D7F36A;
+  box-shadow: 0 0 0 3px rgba(215, 243, 106, 0.1);
+}
+
+.form-group input::placeholder {
+  color: #8FA9A1;
+}
+
+.register-button {
+  width: 100%;
+  padding: 15px;
+  background: #D7F36A;
+  color: #123C3A;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 7px;
+  transition: 0.2s;
+}
+
+.register-button:hover {
+  background: #E5FF83;
+  transform: translateY(-2px);
+}
+
+.register-button span {
+  margin-left: 8px;
+  font-size: 19px;
+}
+
+.login-section {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  color: #B6C9C2;
+}
+
+.login-section button {
+  background: transparent;
+  border: none;
+  color: #D7F36A;
+  font-weight: 800;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.register-footer {
+  text-align: center;
+  color: #8FA9A1;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+.register-decoration {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.12;
+  background: #D7F36A;
+}
+
+.decoration-one {
+  width: 280px;
+  height: 280px;
+  top: -130px;
+  right: -100px;
+}
+
+.decoration-two {
+  width: 230px;
+  height: 230px;
+  bottom: -110px;
+  left: -90px;
+  background: #FF786B;
+}
+
+@media (max-width: 480px) {
+  .register-page {
+    padding: 25px 15px;
+  }
+
+  .register-card {
+    padding: 25px 20px;
+  }
+
+  .card-heading h2 {
+    font-size: 24px;
+  }
+}
