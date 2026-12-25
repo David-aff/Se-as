@@ -1,9 +1,13 @@
 
+import { CommonModule } from '@angular/common';
 import { Component, ElementRef, ViewChild, OnDestroy } from '@angular/core';
+
 import {
   HandLandmarker,
   FilesetResolver
 } from '@mediapipe/tasks-vision';
+
+import { LoginComponent } from './login/login.component';
 
 interface PuntoMano {
   x: number;
@@ -21,24 +25,34 @@ interface MuestraSena {
 @Component({
   selector: 'app-root',
   standalone: true,
+  imports: [CommonModule, LoginComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnDestroy {
+
   @ViewChild('videoElement') videoElement!: ElementRef<HTMLVideoElement>;
   @ViewChild('canvasElement') canvasElement!: ElementRef<HTMLCanvasElement>;
 
+  pantallaBienvenida = true;
   camaraActiva = false;
   grabandoMuestra = false;
+
   mensaje = 'Presiona iniciar cámara para comenzar';
   traduccion = 'Esperando una seña...';
+
   stream: MediaStream | null = null;
   handLandmarker: HandLandmarker | null = null;
   animacionId: number | null = null;
+
   ultimosLandmarks: PuntoMano[][] = [];
   muestras: MuestraSena[] = [];
 
   private procesando = false;
+
+  entrarTraductor(): void {
+    this.pantallaBienvenida = false;
+  }
 
   private conexiones = [
     [0, 1], [1, 2], [2, 3], [3, 4],
@@ -72,8 +86,10 @@ export class AppComponent implements OnDestroy {
 
       this.camaraActiva = true;
       this.mensaje = 'Cámara activa. Coloca tus manos frente a ella.';
+
       this.ajustarZoom();
       this.detectarManos();
+
     } catch (error) {
       console.error(error);
       this.mensaje = 'No se pudo iniciar la cámara. Revisa los permisos.';
@@ -133,6 +149,7 @@ export class AppComponent implements OnDestroy {
 
       if (this.ultimosLandmarks.length > 0) {
         this.traduccion = `${this.ultimosLandmarks.length} mano(s) detectada(s)`;
+
         this.mensaje = this.grabandoMuestra
           ? 'Grabando movimientos...'
           : 'Manos detectadas correctamente';
@@ -140,6 +157,7 @@ export class AppComponent implements OnDestroy {
         this.ultimosLandmarks.forEach(mano =>
           this.dibujarMano(contexto, mano, canvas.width, canvas.height)
         );
+
       } else {
         this.traduccion = 'Esperando una seña...';
 
@@ -147,8 +165,10 @@ export class AppComponent implements OnDestroy {
           this.mensaje = 'Coloca tus manos frente a la cámara';
         }
       }
+
     } catch (error) {
       console.error(error);
+
     } finally {
       this.procesando = false;
 
@@ -275,7 +295,7 @@ export class AppComponent implements OnDestroy {
     }
 
     const dataset = {
-      project: 'SenasConnect',
+      project: 'GestoVoz',
       language: 'LSEC',
       version: 2,
       samples: this.muestras
@@ -287,11 +307,13 @@ export class AppComponent implements OnDestroy {
 
     const url = URL.createObjectURL(archivo);
     const enlace = document.createElement('a');
+
     enlace.href = url;
-    enlace.download = 'senasconnect_muestras_lsec.json';
+    enlace.download = 'gestovoz_muestras_lsec.json';
     enlace.click();
 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+
     this.mensaje = 'Archivo descargado correctamente';
   }
 
@@ -309,7 +331,11 @@ export class AppComponent implements OnDestroy {
     };
 
     if (capacidades.zoom) {
-      const zoom = Math.min(Math.max(1, capacidades.zoom.min), capacidades.zoom.max);
+      const zoom = Math.min(
+        Math.max(1, capacidades.zoom.min),
+        capacidades.zoom.max
+      );
+
       track.applyConstraints({
         advanced: [{ zoom } as MediaTrackConstraintSet]
       }).catch(error => console.error(error));

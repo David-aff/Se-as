@@ -1,5 +1,17 @@
 
-/* Configuración global de la aplicación */
+/* IDENTIDAD VISUAL AURORA - SEÑA VIVA */
+
+:root {
+  --color-primary: #123C3A;
+  --color-lime: #D7F36A;
+  --color-coral: #FF786B;
+  --color-cream: #F7F5EE;
+
+  --color-background: #102C2B;
+  --color-card: #194542;
+  --color-text: #F7F5EE;
+  --color-muted: #B6C9C2;
+}
 
 * {
   margin: 0;
@@ -13,7 +25,7 @@ body {
   min-height: 100%;
   margin: 0;
   padding: 0;
-  background: #0b0b14;
+  background: var(--color-background);
   overflow-x: hidden;
 }
 
@@ -21,6 +33,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--color-text);
 }
 
 app-root {
@@ -35,5 +48,5 @@ app-root {
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
-  background: #0b0b14;
+  background: var(--color-background);
 }
