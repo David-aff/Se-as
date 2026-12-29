@@ -78,23 +78,14 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: -1px;
 }
 
-.brand-logo {
-  width: 43px;
-  height: 43px;
-  border-radius: 13px;
-  background: #D7F36A;
-  color: #123C3A;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  font-weight: 900;
-  transform: rotate(-5deg);
+.brand-image {
+  width: 285px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .presentation-content {
@@ -211,7 +202,7 @@
   letter-spacing: 1.5px;
 }
 
-
+/* PANEL DERECHO */
 
 .form-panel {
   display: flex;
@@ -254,7 +245,7 @@
   margin: 0;
 }
 
-
+/* FORMULARIO */
 
 .form-group {
   margin-bottom: 23px;
@@ -319,7 +310,7 @@
   cursor: pointer;
 }
 
-
+/* BOTÓN */
 
 .login-button {
   width: 100%;
@@ -350,7 +341,7 @@
   font-size: 21px;
 }
 
-
+/* REGISTRO */
 
 .register-section {
   margin-top: 30px;
@@ -381,7 +372,7 @@
   margin-left: 4px;
 }
 
-
+/* PIE DE PÁGINA */
 
 .login-footer {
   margin-top: 35px;
@@ -400,57 +391,236 @@
   display: none;
 }
 
-
+/* ==================================
+   TABLETS Y CELULARES
+================================== */
 
 @media (max-width: 850px) {
+
   .login-page {
-    padding: 20px;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    padding: 16px;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   .login-layout {
-    max-width: 520px;
+    width: 100%;
+    max-width: 560px;
+    min-height: auto;
+    height: auto;
+    display: grid;
     grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    border-radius: 22px;
+    overflow: hidden;
+    margin: auto;
+  }
+
+  /* PRESENTACIÓN VISIBLE EN MÓVIL */
+
+  .presentation-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 30px 25px 25px;
     min-height: auto;
   }
 
-  .presentation-panel {
-    display: none;
+  .brand {
+    justify-content: center;
+    width: 100%;
   }
 
+  .brand-image {
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .presentation-content {
+    margin-top: 30px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .presentation-content h1 {
+    font-size: clamp(42px, 9vw, 55px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin: 20px 0;
+  }
+
+  .presentation-content p {
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 100%;
+  }
+
+  /* ILUSTRACIÓN MÓVIL */
+
+  .hand-illustration {
+    height: 135px;
+    margin-top: 15px;
+  }
+
+  .illustration-circle {
+    width: 105px;
+    height: 105px;
+  }
+
+  .illustration-circle span {
+    font-size: 55px;
+  }
+
+  .illustration-line {
+    width: 155px;
+    height: 155px;
+  }
+
+  .presentation-footer {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 8px;
+    margin-top: 15px;
+  }
+
+  /* FORMULARIO MÓVIL */
+
   .form-panel {
-    padding: 40px 35px;
+    padding: 38px 25px;
+    justify-content: center;
+    width: 100%;
   }
 
   .mobile-brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 35px;
-    font-size: 25px;
-    font-weight: 900;
-    color: #123C3A;
+    display: none;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .card-heading {
+    margin-bottom: 28px;
+  }
+
+  .card-heading h2 {
+    font-size: 34px;
+  }
+
+  .login-footer {
+    margin-top: 28px;
   }
 }
 
+/* ==================================
+   CELULARES PEQUEÑOS
+================================== */
+
 @media (max-width: 480px) {
+
   .login-page {
-    padding: 12px;
+    padding: 10px;
   }
 
   .login-layout {
-    border-radius: 22px;
+    border-radius: 19px;
+  }
+
+  .presentation-panel {
+    padding: 25px 20px 22px;
+  }
+
+  .brand-image {
+    width: 215px;
+  }
+
+  .presentation-content {
+    margin-top: 25px;
+  }
+
+  .presentation-content h1 {
+    font-size: 43px;
+    letter-spacing: -2px;
+  }
+
+  .presentation-content p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .hand-illustration {
+    height: 120px;
+  }
+
+  .illustration-circle {
+    width: 95px;
+    height: 95px;
+  }
+
+  .illustration-circle span {
+    font-size: 50px;
+  }
+
+  .illustration-line {
+    width: 140px;
+    height: 140px;
   }
 
   .form-panel {
-    padding: 35px 23px;
+    padding: 32px 20px;
   }
 
   .card-heading h2 {
     font-size: 31px;
   }
 
-  .mobile-brand {
-    margin-bottom: 30px;
+  .input-container input {
+    height: 53px;
+  }
+
+  .login-button {
+    height: 55px;
+  }
+
+  .presentation-footer {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
+
+/* PANTALLAS MUY PEQUEÑAS */
+
+@media (max-width: 360px) {
+
+  .presentation-panel {
+    padding: 22px 15px;
+  }
+
+  .presentation-content h1 {
+    font-size: 37px;
+  }
+
+  .brand-image {
+    width: 190px;
+  }
+
+  .form-panel {
+    padding: 28px 15px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
   }
 }

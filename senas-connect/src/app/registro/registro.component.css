@@ -1,6 +1,20 @@
 
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* FONDO PRINCIPAL */
+
 .register-page {
   min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
   background: #102C2B;
   color: #F7F5EE;
   display: flex;
@@ -8,58 +22,55 @@
   justify-content: center;
   padding: 35px 20px;
   position: relative;
-  overflow: hidden;
-  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
+
+/* CONTENEDOR */
 
 .register-container {
   width: 100%;
   max-width: 460px;
   position: relative;
   z-index: 2;
+  margin: auto;
 }
+
+/* LOGO */
 
 .brand {
   text-align: center;
   margin-bottom: 25px;
 }
 
-.brand-logo {
-  width: 55px;
-  height: 55px;
-  background: #D7F36A;
-  color: #123C3A;
-  border-radius: 17px;
-  display: grid;
-  place-items: center;
-  font-size: 21px;
-  font-weight: 900;
-  margin: auto;
-}
-
-.brand h1 {
-  font-size: 32px;
-  margin: 12px 0 3px;
-  font-weight: 800;
-}
-
-.brand h1 span {
-  color: #D7F36A;
+.brand-image {
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
 }
 
 .brand p {
   color: #B6C9C2;
   margin: 0;
   font-size: 14px;
+  letter-spacing: .3px;
 }
 
+/* TARJETA DE REGISTRO */
+
 .register-card {
+  width: 100%;
   background: #194542;
   padding: 32px;
   border: 1px solid rgba(215, 243, 106, 0.13);
   border-radius: 25px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
 }
+
+/* ENCABEZADO */
 
 .card-heading {
   margin-bottom: 25px;
@@ -76,13 +87,17 @@
   font-size: 27px;
   margin: 9px 0;
   color: #F7F5EE;
+  font-weight: 800;
 }
 
 .card-heading p {
   color: #B6C9C2;
   font-size: 13px;
   margin: 0;
+  line-height: 1.7;
 }
+
+/* CAMPOS DEL FORMULARIO */
 
 .form-group {
   margin-bottom: 17px;
@@ -98,6 +113,7 @@
 
 .form-group input {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   padding: 14px 15px;
   border-radius: 11px;
@@ -106,6 +122,7 @@
   color: #F7F5EE;
   outline: none;
   font-size: 14px;
+  font-family: inherit;
   transition: 0.2s;
 }
 
@@ -118,8 +135,11 @@
   color: #8FA9A1;
 }
 
+/* BOTÓN DE REGISTRO */
+
 .register-button {
   width: 100%;
+  min-height: 52px;
   padding: 15px;
   background: #D7F36A;
   color: #123C3A;
@@ -130,6 +150,7 @@
   cursor: pointer;
   margin-top: 7px;
   transition: 0.2s;
+  font-family: inherit;
 }
 
 .register-button:hover {
@@ -142,11 +163,14 @@
   font-size: 19px;
 }
 
+/* ENLACE DE LOGIN */
+
 .login-section {
   text-align: center;
   margin-top: 24px;
   font-size: 13px;
   color: #B6C9C2;
+  line-height: 1.8;
 }
 
 .login-section button {
@@ -156,14 +180,25 @@
   font-weight: 800;
   cursor: pointer;
   margin-left: 5px;
+  font-size: 13px;
+  font-family: inherit;
 }
+
+.login-section button:hover {
+  color: #E5FF83;
+}
+
+/* PIE DE PÁGINA */
 
 .register-footer {
   text-align: center;
   color: #8FA9A1;
   font-size: 11px;
   margin-top: 25px;
+  letter-spacing: .3px;
 }
+
+/* DECORACIONES */
 
 .register-decoration {
   position: absolute;
@@ -171,6 +206,7 @@
   filter: blur(2px);
   opacity: 0.12;
   background: #D7F36A;
+  pointer-events: none;
 }
 
 .decoration-one {
@@ -188,16 +224,131 @@
   background: #FF786B;
 }
 
-@media (max-width: 480px) {
+/* =================================
+   TABLETS
+================================= */
+
+@media (max-width: 768px) {
+
   .register-page {
-    padding: 25px 15px;
+    padding: 30px 20px;
+    align-items: flex-start;
+  }
+
+  .register-container {
+    max-width: 460px;
+  }
+
+  .brand-image {
+    width: 255px;
+  }
+
+  .register-card {
+    padding: 30px;
+  }
+}
+
+/* =================================
+   CELULARES
+================================= */
+
+@media (max-width: 480px) {
+
+  .register-page {
+    padding: 24px 15px;
+    align-items: flex-start;
+  }
+
+  .register-container {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .brand {
+    margin-bottom: 22px;
+  }
+
+  .brand-image {
+    width: 230px;
+    max-width: 90%;
+  }
+
+  .brand p {
+    font-size: 13px;
   }
 
   .register-card {
     padding: 25px 20px;
+    border-radius: 21px;
+  }
+
+  .card-heading {
+    margin-bottom: 22px;
   }
 
   .card-heading h2 {
-    font-size: 24px;
+    font-size: 25px;
+  }
+
+  .card-heading p {
+    font-size: 12px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group input {
+    min-height: 49px;
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  .register-button {
+    min-height: 51px;
+    font-size: 14px;
+  }
+
+  .login-section {
+    font-size: 12px;
+    margin-top: 22px;
+  }
+
+  .login-section button {
+    font-size: 12px;
+  }
+
+  .register-footer {
+    font-size: 10px;
+    margin-top: 22px;
+    padding-bottom: 8px;
+  }
+}
+
+/* =================================
+   CELULARES PEQUEÑOS
+================================= */
+
+@media (max-width: 360px) {
+
+  .register-page {
+    padding: 20px 12px;
+  }
+
+  .brand-image {
+    width: 205px;
+  }
+
+  .register-card {
+    padding: 22px 16px;
+  }
+
+  .card-heading h2 {
+    font-size: 23px;
+  }
+
+  .welcome-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
   }
 }
